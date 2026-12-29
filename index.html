@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Vana — Architecture</title>
+
+  <!-- Editorial serif + clean sans (gives that luxury architecture feel) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+  <!-- Min
+   l fixed top bar -->
+  <header class="site-header">
+    <a href="#" class="brand">STUDIO VANA</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#editions">Editions</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#inquire" class="nav-btn">Inquire</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Tall outer track = scrolling distance that fast-forwards the day -->
+    <section class="hero-track" id="heroTrack">
+
+      <!-- Sticky inner window = stays locked on screen while you scroll the track -->
+      <div class="hero-sticky">
+        <canvas id="heroCanvas"
+          aria-label="Modern architectural villa shifting from midday to night as you scroll"></canvas>
+
+        <!-- Soft top/bottom shade so white text stays readable in bright sky AND dark night -->
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="hero-ui">
+          <div class="hero-meta">
+            <span class="time-label" id="timeLabel">12:00</span>
+            <span class="phase-label" id="phaseLabel">Midday</span>
+          </div>
+
+          <h1 class="hero-title">
+            Light shapes<br>
+            <em>every room.</em>
+          </h1>
+
+          <div class="hero-bottom">
+            <div class="progress-rail" aria-hidden="true">
+              <div class="progress-fill" id="scrollFill"></div>
+            </div>
+            <span class="scroll-hint">Scroll &darr;</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- About: Original Kinetic Headline + Two-Column Founder Story -->
+    <section class="about-kinetic" id="about">
+      <div class="about-kinetic-top">
+        <p class="eyebrow-dark">About us</p>
+
+        <div class="kinetic-lines" id="kineticLines">
+          <p class="kinetic-line kinetic-line--top" id="kineticTop">
+            SHAPED FOR SILENCE
+          </p>
+          <p class="kinetic-line kinetic-line--bottom" id="kineticBottom">
+            built to outlast the light
+          </p>
+        </div>
+      </div>
+
+      <div class="about-split">
+        <figure class="about-portrait">
+          <img src="images/about-founder.jpg" alt="Founder and Principal Architect seated at a timber studio table">
+        </figure>
+
+        <div class="about-story">
+          <p class="about-story-lead">
+            Furniture should not compete with the room it sits in. It should hold the light quietly at noon and soften
+            the shadow at night.
+          </p>
+          <p class="about-story-body">
+            Studio Vana was founded on a simple conviction: proportion, raw stone, and honest timber outlive every
+            passing trend. Each piece is drawn by hand, refined through full-scale prototypes, and built to order so the
+            grain, weight, and finish feel native to the architecture around it.
+          </p>
+          <div class="about-signature">
+            <span class="about-signature-role">Founder &amp; Principal Architect</span>
+            <span class="about-signature-brand">Studio Vana</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Stats moved cleanly from The Practice into About -->
+      <div class="about-stats" aria-label="Studio Vana milestones">
+        <div class="about-stat">
+          <span class="about-stat-num">12+</span>
+          <span class="about-stat-label">Years of Practice</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-num">38</span>
+          <span class="about-stat-label">Completed Commissions</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-num">140k+</span>
+          <span class="about-stat-label">Sq. Ft. Built</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Unified Horizontal Scroll Track: Editions -> Homes after dusk -> Spaces -->
+    <section class="h-scroll-track" id="editions">
+      <div class="h-scroll-sticky">
+        <div class="h-scroll-reel" id="hScrollReel">
+
+          <!-- PANEL 1: Signature Editions Intro -->
+          <aside class="editions-intro h-panel">
+            <p class="eyebrow-light">Signature Editions</p>
+            <h2>
+              One language,<br>
+              <em>shaped for both hours.</em>
+            </h2>
+            <p class="editions-copy">
+              Honed travertine, smoked walnut, and undyed bouclé built to shift cleanly from pale morning daylight into
+              deep espresso warmth after dusk. Hover any piece — or tap on mobile — to watch evening arrive.
+            </p>
+
+            <div class="edition-filters" role="group" aria-label="Filter editions by category">
+              <button type="button" class="edition-filter is-active" data-filter="all" aria-pressed="true">
+                All <span class="edition-count" data-count="all">00</span>
+              </button>
+              <button type="button" class="edition-filter" data-filter="Tables" aria-pressed="false">
+                Tables <span class="edition-count" data-count="Tables">00</span>
+              </button>
+              <button type="button" class="edition-filter" data-filter="Seating" aria-pressed="false">
+                Seating <span class="edition-count" data-count="Seating">00</span>
+              </button>
+              <button type="button" class="edition-filter" data-filter="Lighting" aria-pressed="false">
+                Lighting <span class="edition-count" data-count="Lighting">00</span>
+              </button>
+              <button type="button" class="edition-filter" data-filter="Storage" aria-pressed="false">
+                Storage <span class="edition-count" data-count="Storage">00</span>
+              </button>
+              <button type="button" class="edition-filter" data-filter="Bedroom" aria-pressed="false">
+                Bedroom <span class="edition-count" data-count="Bedroom">00</span>
+              </button>
+            </div>
+
+          </aside>
+
+          <!-- PANEL 2: Product Cards (injected here by script.js) -->
+          <div class="editions-cards-strip" id="editionsRail"></div>
+
+          <!-- PANEL 3: Sideways Transition Words ("Homes after dusk") -->
+          <div class="h-bridge-panel h-panel" aria-label="Homes after dusk">
+            <p class="h-bridge-phrase">
+              <span class="h-bridge-line h-bridge-line--1">Lived in</span>
+              <span class="h-bridge-line h-bridge-line--2">by <em>others</em></span>
+            </p>
+          </div>
+
+          <!-- PANEL 4: Spaces / Residence Stage (3-thumbnail switcher + jagged wipe) -->
+          <div class="h-spaces-panel h-panel" id="spacesPanel">
+            <div class="spaces-layout">
+              <div class="spaces-media" id="spacesMedia">
+                <img class="spaces-img spaces-img--base" id="spacesImgBase" src="images/space-living.jpg"
+                  alt="A quiet lounge in Indiranagar">
+                <div class="spaces-wipe-layer" id="spacesWipeLayer" aria-hidden="true">
+                  <img class="spaces-img" id="spacesImgNext" src="images/space-living.jpg" alt="">
+                </div>
+              </div>
+
+
+              <div class="spaces-thumbs" id="spacesThumbs" role="tablist" aria-label="Select a space"></div>
+
+              <div class="spaces-content">
+                <div class="spaces-header-meta">
+                  <span class="eyebrow-light" id="spacesTypology">Residence</span>
+                </div>
+
+                <div class="spaces-title-wrap">
+                  <h2 class="spaces-title" id="spacesTitle">A quiet lounge in Indiranagar</h2>
+                </div>
+
+                <div class="spaces-text-wrap" id="spacesTextWrap">
+                  <p class="spaces-copy" id="spacesCopy">
+                    Paired lime-plaster walls with the Vela curved sofa and a single Nura walnut lamp beside the linen
+                    drapery. By day it reads like soft sculpture; after eight it holds the whole room in amber light.
+                  </p>
+                  <blockquote class="spaces-quote" id="spacesQuote">
+                    “We kept the walls bare so the evening shadow could do the decorating.”
+                  </blockquote>
+                  <p class="spaces-author" id="spacesAuthor">Ananya Menon &mdash; Bengaluru</p>
+                </div>
+
+                <div class="spaces-footer">
+                  <div class="spaces-counter">
+                    <span id="spacesCurrent">01</span>
+                    <span class="spaces-counter-line" aria-hidden="true">
+                      <span class="spaces-counter-fill" id="spacesCounterFill"></span>
+                    </span>
+                    <span id="spacesTotal">03</span>
+                  </div>
+                  <div class="spaces-arrows">
+                    <button type="button" class="space-arrow" id="spacePrev" aria-label="Previous space">&larr;</button>
+                    <button type="button" class="space-arrow" id="spaceNext" aria-label="Next space">&rarr;</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing Oversized Word Transition -->
+    <section class="closing-phrase" id="closingPhrase">
+      <div class="closing-inner">
+        <h2>
+          Found a place<br>
+          <em>for it?</em>
+        </h2>
+        <p>Six editions, crafted to order in Bengaluru and Kochi. Tailored for both hours of the day.</p>
+      </div>
+    </section>
+
+    <!-- Projects: Cream Intro + Full-Bleed Sticky Stacked Cards -->
+    <section class="projects-section" id="projects">
+      <div class="projects-intro">
+        <div class="projects-intro-left">
+          <p class="eyebrow-dark">Selected Projects</p>
+          <h2>Quiet Spaces &amp;<br><em>Private Commissions</em></h2>
+        </div>
+        <p class="projects-intro-copy">
+          Each commission brings architecture, custom joinery, and evening lighting into one calm conversation — shaped
+          to belong effortlessly to its surroundings.
+        </p>
+      </div>
+      <div class="projects-stack">
+        <!-- Project 01 -->
+        <article class="project-card" style="z-index: 1;">
+          <img src="images/project-verde.jpg" alt="Verde House glass and stone pavilion surrounded by water">
+          <div class="project-scrim" aria-hidden="true"></div>
+          <div class="project-content">
+            <div class="project-top">
+              <span class="project-counter">01 / 04</span>
+              <span class="project-rule" aria-hidden="true"></span>
+            </div>
+            <div class="project-bottom">
+              <div class="project-meta">
+                <span class="project-category">Private Residence</span>
+                <h3>Verde House</h3>
+              </div>
+              <a href="project.html?id=verde" class="project-btn">View Project</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 02 -->
+        <article class="project-card" style="z-index: 2;">
+          <img src="images/project-amber.jpg" alt="Amber Pavilion arched dark walnut lounge with cream boucle seating">
+          <div class="project-scrim" aria-hidden="true"></div>
+          <div class="project-content">
+            <div class="project-top">
+              <span class="project-counter">02 / 04</span>
+              <span class="project-rule" aria-hidden="true"></span>
+            </div>
+            <div class="project-bottom">
+              <div class="project-meta">
+                <span class="project-category">Evening Lounge</span>
+                <h3>Amber Pavilion</h3>
+              </div>
+              <a href="project.html?id=amber" class="project-btn">View Project</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-card" style="z-index: 3;">
+          <img src="images/project-stillwater.jpg"
+            alt="Stillwater Villa stone and timber retreat overlooking an infinity pool">
+          <div class="project-scrim" aria-hidden="true"></div>
+          <div class="project-content">
+            <div class="project-top">
+              <span class="project-counter">03 / 04</span>
+              <span class="project-rule" aria-hidden="true"></span>
+            </div>
+            <div class="project-bottom">
+              <div class="project-meta">
+                <span class="project-category">Coastal Retreat</span>
+                <h3>Stillwater Villa</h3>
+              </div>
+              <a href="project.html?id=stillwater" class="project-btn">View Project</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 04 -->
+        <article class="project-card" style="z-index: 4;">
+          <img src="images/project-dusk.jpg" alt="Dusk Suites twilight bedroom overlooking misty hills">
+          <div class="project-scrim" aria-hidden="true"></div>
+          <div class="project-content">
+            <div class="project-top">
+              <span class="project-counter">04 / 04</span>
+              <span class="project-rule" aria-hidden="true"></span>
+            </div>
+            <div class="project-bottom">
+              <div class="project-meta">
+                <span class="project-category">Hospitality Suite</span>
+                <h3>Dusk Suites</h3>
+              </div>
+              <a href="project.html?id=dusk" class="project-btn">View Project</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Inquire: Simple Form -->
+    <section class="inquire-section" id="inquire">
+      <div class="inquire-wrap">
+        <div class="inquire-copy">
+          <p class="inquire-eyebrow">Commission &amp; Consultations</p>
+          <h2 class="inquire-title">Begin a conversation</h2>
+          <p class="inquire-sub">
+            Every Studio Vana edition is crafted to order. Share your preferred piece, finish, or architectural brief
+            and our studio will respond within two business days.
+          </p>
+          <div class="inquire-details">
+            <div>
+              <span>Studio</span>
+              <p>Indiranagar, Bengaluru · By Appointment</p>
+            </div>
+            <div>
+              <span>Direct</span>
+              <p>studio@studiovana.in</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="inquire-form" id="inquireForm">
+          <div class="inquire-field">
+            <label for="inqName">Name</label>
+            <input type="text" id="inqName" name="name" placeholder="Your full name" required>
+          </div>
+
+          <div class="inquire-field">
+            <label for="inqEmail">Email</label>
+            <input type="email" id="inqEmail" name="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="inquire-field">
+            <label for="inqType">Inquiry Type</label>
+            <select id="inqType" name="type">
+              <option value="Signature Edition Commission">Signature Edition Commission</option>
+              <option value="Residential Architecture">Residential Architecture</option>
+              <option value="Interior Design">Interior Design</option>
+              <option value="Bespoke Furniture">Bespoke Furniture</option>
+            </select>
+          </div>
+
+          <div class="inquire-field">
+            <label for="inqMessage">Project or Edition Details</label>
+            <textarea id="inqMessage" name="message" rows="4"
+              placeholder="Tell us about your space, timeline, or piece..." required></textarea>
+          </div>
+
+          <button type="submit" class="inquire-submit">Send Inquiry &rarr;</button>
+          <p class="inquire-status" id="inquireStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="vana-footer" id="footer">
+      <!-- Background looping video -->
+      <video class="vf-bg-video" id="footerVideo" autoplay loop muted playsinline>
+        <source src="images/footer-night.mp4" type="video/mp4">
+      </video>
+
+      <!-- Soft dark gradient overlay for readable text -->
+      <div class="vf-overlay" aria-hidden="true"></div>
+
+      <!-- Foreground content -->
+      <div class="vf-inner">
+        <!-- Top zone: wordmark + sitemap + live clock -->
+        <div class="vf-top">
+          <div class="vf-brand">
+            <span class="vf-wordmark">Studio Vana</span>
+            <p class="vf-tagline">Architecture, interiors, and bespoke stone &amp; timber editions crafted to order.</p>
+          </div>
+
+          <div class="vf-links">
+
+            <div class="vf-col">
+              <h5>Studio</h5>
+              <a href="index.html#about">About Us</a>
+              <a href="index.html#projects">Projects</a>
+              <a href="index.html#editions">Editions</a>
+              <a href="index.html#inquire">Commission</a>
+            </div>
+
+            <div class="vf-col">
+              <h5>Connect</h5>
+              <a href="mailto:studio@studiovana.in">studio@studiovana.in</a>
+              <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://pinterest.com" target="_blank" rel="noopener">Pinterest</a>
+              <span class="vf-clock" id="studioClock">BLR IST --:--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle/lower zone: newsletter + controls -->
+        <div class="vf-mid">
+          <div class="vf-newsletter">
+            <h5>Letters from Vana</h5>
+            <form class="vf-news-form" id="vfNewsForm">
+              <div class="vf-input-row">
+                <input type="email" id="vfEmail" placeholder="Your email" required>
+                <button type="submit" aria-label="Subscribe">&rarr;</button>
+              </div>
+              <p class="vf-news-status" id="vfNewsStatus"></p>
+            </form>
+          </div>
+
+          <div class="vf-controls">
+            <button type="button" class="vf-top-btn" id="scrollTopBtn" aria-label="Scroll to top">&uarr;</button>
+          </div>
+        </div>
+
+        <!-- Bottom legal bar -->
+        <div class="vf-bottom">
+          <span>&copy; 2026 Studio Vana. All rights reserved.</span>
+          <div class="vf-legal">
+            <a href="#inquire">Inquiries</a>
+            <a href="#footer">Privacy</a>
+            <a href="#footer">Terms</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js?v=3"></script>
+</body>
+
+</html>

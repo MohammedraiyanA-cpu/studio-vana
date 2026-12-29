@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project — Studio Vana</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .detail-body {
+            background-color: #f6f3ee;
+            color: #1a1410;
+            margin: 0;
+            font-family: "Inter", sans-serif;
+        }
+
+        .detail-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 20;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            color: #f6efe5;
+            background: linear-gradient(to bottom, rgba(26, 20, 16, 0.55), transparent);
+        }
+
+        .detail-header a {
+            color: inherit;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .detail-hero {
+            position: relative;
+            height: 88vh;
+            width: 100%;
+            overflow: hidden;
+            background-color: #1a1410;
+        }
+
+        .detail-hero img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .detail-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 20, 16, 0.78) 0%, rgba(26, 20, 16, 0.12) 55%);
+        }
+
+        .detail-hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 0 40px 64px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: #f6efe5;
+        }
+
+        .detail-hero-content span {
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 12px;
+        }
+
+        .detail-hero-content h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-weight: 400;
+            font-size: clamp(48px, 7vw, 104px);
+            line-height: 0.92;
+            margin: 0;
+        }
+
+        .detail-main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 96px 40px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 64px;
+            padding-bottom: 64px;
+            border-bottom: 1px solid rgba(26, 20, 16, 0.14);
+        }
+
+        .detail-label {
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(26, 20, 16, 0.55);
+            margin: 0 0 16px;
+        }
+
+        .detail-specs {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .detail-spec-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(26, 20, 16, 0.1);
+            padding-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .detail-spec-row span:first-child {
+            color: rgba(26, 20, 16, 0.55);
+        }
+
+        .detail-lead {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(28px, 3vw, 38px);
+            line-height: 1.24;
+            margin: 0 0 24px;
+        }
+
+        .detail-copy {
+            font-size: 15.5px;
+            line-height: 1.8;
+            color: rgba(26, 20, 16, 0.74);
+            margin: 0;
+        }
+
+        .detail-similar {
+            padding-top: 72px;
+        }
+
+        .similar-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .similar-card {
+            text-decoration: none;
+            color: #1a1410;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .similar-card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+        }
+
+        .similar-card span {
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(26, 20, 16, 0.55);
+        }
+
+        .similar-card h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 26px;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .detail-header {
+                padding: 16px 20px;
+            }
+
+            .detail-hero-content {
+                padding: 0 20px 40px;
+            }
+
+            .detail-main {
+                padding: 64px 20px;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .similar-grid {
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                gap: 16px;
+                padding-bottom: 12px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .similar-card {
+                flex: 0 0 260px;
+                scroll-snap-align: start;
+            }
+
+            /* Transparent floating text-only header */
+            header,
+            .proj-header,
+            .site-header {
+                background: transparent !important;
+                border-bottom: none !important;
+                box-shadow: none !important;
+                backdrop-filter: none !important;
+                transition: color 0.28s ease;
+            }
+
+            header a,
+            .proj-header a,
+            .site-header a {
+                transition: color 0.28s ease, opacity 0.2s ease;
+            }
+        }
+
+        /* Dark espresso text when scrolling over the cream project details */
+        header.nav-dark,
+        .proj-header.nav-dark,
+        .site-header.nav-dark,
+        header.nav-dark a,
+        .proj-header.nav-dark a,
+        .site-header.nav-dark a {
+            color: #1a1410 !important;
+        }
+    </style>
+</head>
+<link rel="stylesheet" href="footer.css">
+
+<body class="detail-body">
+    <header class="detail-header">
+        <a href="index.html#projects">&larr; Back to Projects</a>
+        <a href="index.html">Studio Vana</a>
+        <a href="index.html#inquire">Inquire</a>
+    </header>
+
+    <section class="detail-hero">
+        <img id="projHeroImg" src="" alt="">
+        <div class="detail-hero-overlay" aria-hidden="true"></div>
+        <div class="detail-hero-content">
+            <span id="projCategory"></span>
+            <h1 id="projTitle"></h1>
+        </div>
+    </section>
+
+    <main class="detail-main" data-theme="light">
+        <div class="detail-grid">
+            <div>
+                <p class="detail-label">Project Details</p>
+                <div class="detail-specs">
+                    <div class="detail-spec-row"><span>Typology</span><strong id="projTypology"></strong></div>
+                    <div class="detail-spec-row"><span>Primary Palette</span><strong id="projPalette"></strong></div>
+                    <div class="detail-spec-row"><span>Year</span><strong id="projYear"></strong></div>
+                    <div class="detail-spec-row"><span>Scope</span><strong id="projScope"></strong></div>
+                </div>
+            </div>
+
+            <div>
+                <p class="detail-label">The Concept</p>
+                <p class="detail-lead" id="projLead"></p>
+                <p class="detail-copy" id="projCopy"></p>
+            </div>
+        </div>
+
+        <section class="detail-similar">
+            <p class="detail-label">More Projects</p>
+            <div class="similar-grid" id="similarGrid"></div>
+        </section>
+
+
+    </main>
+
+    <footer class="vana-footer" id="footer">
+        <!-- Background looping video -->
+        <video class="vf-bg-video" id="footerVideo" autoplay loop muted playsinline>
+            <source src="images/footer-night.mp4" type="video/mp4">
+        </video>
+
+        <!-- Soft dark gradient overlay for readable text -->
+        <div class="vf-overlay" aria-hidden="true"></div>
+
+        <!-- Foreground content -->
+        <div class="vf-inner">
+            <!-- Top zone: wordmark + sitemap + live clock -->
+            <div class="vf-top">
+                <div class="vf-brand">
+                    <span class="vf-wordmark">Studio Vana</span>
+                    <p class="vf-tagline">Architecture, interiors, and bespoke stone &amp; timber editions crafted to
+                        order.</p>
+                </div>
+
+                <div class="vf-links">
+
+                    <div class="vf-col">
+                        <h5>Studio</h5>
+                        <a href="index.html#about">About Us</a>
+                        <a href="index.html#projects">Projects</a>
+                        <a href="index.html#editions">Editions</a>
+                        <a href="index.html#inquire">Commission</a>
+                    </div>
+
+                    <div class="vf-col">
+                        <h5>Connect</h5>
+                        <a href="mailto:studio@studiovana.in">studio@studiovana.in</a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+                        <a href="https://pinterest.com" target="_blank" rel="noopener">Pinterest</a>
+                        <span class="vf-clock" id="studioClock">BLR IST --:--</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle/lower zone: newsletter + controls -->
+            <div class="vf-mid">
+                <div class="vf-newsletter">
+                    <h5>Letters from Vana</h5>
+                    <form class="vf-news-form" id="vfNewsForm">
+                        <div class="vf-input-row">
+                            <input type="email" id="vfEmail" placeholder="Your email" required>
+                            <button type="submit" aria-label="Subscribe">&rarr;</button>
+                        </div>
+                        <p class="vf-news-status" id="vfNewsStatus"></p>
+                    </form>
+                </div>
+
+                <div class="vf-controls">
+
+                    <button type="button" class="vf-top-btn" id="scrollTopBtn"
+                        aria-label="Scroll to top">&uarr;</button>
+                </div>
+            </div>
+
+            <!-- Bottom legal bar -->
+            <div class="vf-bottom">
+                <span>&copy; 2026 Studio Vana. All rights reserved.</span>
+                <div class="vf-legal">
+                    <a href="#inquire">Inquiries</a>
+                    <a href="#footer">Privacy</a>
+                    <a href="#footer">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="projects.js"></script>
+    <script src="footer.js"></script>
+</body>
+
+</html>
